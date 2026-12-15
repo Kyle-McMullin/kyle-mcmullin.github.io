@@ -7,132 +7,76 @@
     <link rel="stylesheet" href="styles.css">
     <script src="scripts.js" defer></script>
     <script src="force-https.js" defer></script>	
-	<link rel="icon" href="favicon.png" type="image/png">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <style>
+        .email-btn, .reveal-btn {
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        #email-prompt {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        #email-address {
+            display: none;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
 </head>
 <body>
     <header>
         <h1>Kyle McMullin</h1>
-    
-	
-	
-
-
-        <nav class="navbar">
-            <ul class="nav-menu">
-                <li class="nav-item">
-                    <a href="/" class="nav-link">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a href="/about" class="nav-link">About</a>
-                </li>
-                <li class="nav-item">
-                    <a href="/contact" class="nav-link">Contact</a>
-                </li>
-            </ul>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-        </nav>
- 
-		
-		
-		
-		
-		
+        <button id="email-nav-btn" class="email-btn">Email</button>
     </header>
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
     <main>
         <section class="centered-content">
             <img src="me.jpg" alt="Kyle McMullin" class="profile-pic">
             <h2>Welcome</h2>
             <p>Explore my about page to learn a little more about my professional journey, skills, and interests. Feel free to get in touch if you'd like to connect!</p>
+
+            <!-- Hidden Email Prompt Section -->
+            <div id="email-prompt">
+                <p>Due to privacy concerns, please email me for my resume and workplace experience.</p>
+                <button id="show-email-btn" class="reveal-btn">Show Email</button>
+                <p id="email-address"><a href="mailto:kyle@mcmullin.top">kyle@mcmullin.top</a></p>
+            </div>
         </section>
     </main>
+
     <footer>
         <p>&copy; <span id="year"></span> Kyle McMullin</p>
     </footer>
 	
-	<!-- Canvas for particles background -->
-	<canvas id="particlesCanvas"></canvas>
+    <!-- Canvas for particles background -->
+    <canvas id="particlesCanvas"></canvas>
 	
     <script>
-        document.addEventListener('DOMContentLoaded', (event) => {
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set current year in footer
             const yearSpan = document.getElementById('year');
-            const currentYear = new Date().getFullYear();
-            yearSpan.textContent = currentYear;
+            yearSpan.textContent = new Date().getFullYear();
 
-            // Intercept link clicks
-            document.querySelectorAll('nav ul li a').forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const path = link.getAttribute('href');
-                    history.pushState({}, '', path);
-                    loadContent(path);
-                });
+            // Email button interaction
+            const emailNavBtn = document.getElementById('email-nav-btn');
+            const emailPrompt = document.getElementById('email-prompt');
+            const showEmailBtn = document.getElementById('show-email-btn');
+            const emailAddress = document.getElementById('email-address');
+
+            emailNavBtn.addEventListener('click', () => {
+                emailPrompt.style.display = 'block';
             });
 
-            // Load the initial content
-            loadContent(window.location.pathname);
-        });
-
-    function loadContent(path) {
-		let page;
-		let title;
-		let headerText;
-		switch (path) {
-        case '/':
-            page = 'index.html';
-            title = 'Home - Kyle McMullin';
-            headerText = 'Kyle McMullin';
-            break;
-        case '/about':
-            page = 'about.html';
-            title = 'About Me - Kyle McMullin';
-            headerText = 'About Me';
-            break;
-        case '/contact':
-            page = 'contact.html';
-            title = 'Contact - Kyle McMullin';
-            headerText = 'Contact';
-            break;
-        default:
-            page = '404.html';
-            title = '404 Not Found - Kyle McMullin';
-            headerText = '404 Not Found';
-            break;
-    }
-
-    fetch(page)
-        .then(response => response.text())
-        .then(html => {
-            document.querySelector('main').innerHTML = new DOMParser().parseFromString(html, 'text/html').querySelector('main').innerHTML;
-            document.title = title;
-			
-			
-			 // Update header
-            document.querySelector('h1').textContent = headerText;
-        });
-    }
-
-        window.addEventListener('popstate', () => {
-            loadContent(window.location.pathname);
+            showEmailBtn.addEventListener('click', () => {
+                emailAddress.style.display = 'block';
+                showEmailBtn.style.display = 'none';
+            });
         });
     </script>
-	
-	
-	
-	
-	
-	
 </body>
 </html>
